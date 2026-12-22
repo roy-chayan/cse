@@ -70,6 +70,14 @@ The scripts for chapters ৬ and ৭, and the ones that wrote the chapter ৫–
 
 `mcq/batch-2026-11-24.mjs` added a second batch, 134 questions across all seven chapters, aimed at the note sections with the fewest MCQs. It works the same way (`--check` to verify), and also appends each new range to its note section's practice set in `notes/chNN.js`. Trace questions (`code:`) are answered by running the same steps in the script, so a wrong option can't slip in. `--dry` runs every check and lists questions that look like ones already in the chapter, without writing anything; read that list before adding a batch, since the same fact asked in other words is the usual mistake.
 
+## notes/gen-ch04-quick.mjs: the shortcuts section of the chapter ৪ note
+
+```
+node tools/notes/gen-ch04-quick.mjs
+```
+
+Writes the "দ্রুত কৌশল" section (shortcuts and K-maps) of `notes/ch04.js`, between its two `quick` comments. Edit the script, not that part of the note, then run it again. Each K-map is drawn from the past question's own equation, and the script stops if a group or an answer is wrong.
+
 ## shot.mjs: look at a page
 
 ```

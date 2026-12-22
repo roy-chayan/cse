@@ -595,7 +595,7 @@ a.chp:hover b{text-decoration:underline;text-underline-offset:4px}
 .practice>a{font-size:14.5px;color:var(--form-ink)}
 .scroll>.wide-t{min-width:560px}
 .note .scroll+.pts,.note .scroll+.prose{margin-top:18px}
-.note .rt+.rt,.note .rt+.pts,.note .rt+.prose{margin-top:18px}
+.note .rt+.rt,.note .rt+.pts,.note .rt+.prose,.note .final+.prose{margin-top:18px}
 /* Block diagrams in notes */
 .flow .cpu{fill:none;stroke:var(--form);stroke-width:1.4;stroke-dasharray:6 5}
 .fig.wide.org svg{min-width:560px;max-width:640px}

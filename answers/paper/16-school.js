@@ -412,7 +412,7 @@
       <p class="work-res">(0.45)<sub>10</sub> ≈ (<b>0.01110011</b>)<sub>2</sub></p>
     </div>
     <p class="final"><b>উত্তর</b>(23.45)<sub>10</sub> ≈ (10111.01110011)<sub>2</sub></p>
-    <p class="prose">পঞ্চম ধাপে ভগ্নাংশ আবার ০.২০ হয়েছে, তাই এখান থেকে 0011 অংশটি বারবার ফিরে আসবে; ভগ্নাংশটি কখনো শেষ হয় না। আট ঘর পর্যন্ত নেওয়া হলো। যাচাই: (10111.01110011)<sub>2</sub> = 23.44921875 ≈ 23.45।</p>
+    <p class="prose">সপ্তম ধাপে ভগ্নাংশ আবার ০.৮০ হয়েছে, ঠিক তৃতীয় ধাপের মতো, তাই তৃতীয় ধাপ থেকে 1100 অংশটি বারবার ফিরে আসবে; ভগ্নাংশটি কখনো শেষ হয় না। আট ঘর পর্যন্ত নেওয়া হলো। যাচাই: (10111.01110011)<sub>2</sub> = 23.44921875 ≈ 23.45।</p>
   </section>
 
   <p class="ans-or">অথবা</p>
@@ -463,7 +463,7 @@
 <div class="ans-body">
   <section class="part">
     <h3 class="part-h"><span>ক. ডি মরগানের উপপাদ্য ও তিন চলকে প্রমাণ</span><i class="bub mk">১০</i></h3>
-    <p class="prose">ফরাসি গণিতবিদ অগাস্টাস ডি মরগান দুটি উপপাদ্য দেন, যা দিয়ে যোগের পূরককে গুণে আর গুণের পূরককে যোগে বদলানো যায়।</p>
+    <p class="prose">ব্রিটিশ গণিতবিদ অগাস্টাস ডি মরগান দুটি উপপাদ্য দেন, যা দিয়ে যোগের পূরককে গুণে আর গুণের পূরককে যোগে বদলানো যায়।</p>
     <p class="defn"><b>প্রথম উপপাদ্য</b>কয়েকটি চলকের যোগফলের পূরক তাদের পূরকগুলোর গুণফলের সমান: <span class="m"><span class="ov">A + B</span> = <span class="ov">A</span>·<span class="ov">B</span></span>; তিন চলকে <span class="m"><span class="ov">A + B + C</span> = <span class="ov">A</span>·<span class="ov">B</span>·<span class="ov">C</span></span></p>
     <p class="defn"><b>দ্বিতীয় উপপাদ্য</b>কয়েকটি চলকের গুণফলের পূরক তাদের পূরকগুলোর যোগফলের সমান: <span class="m"><span class="ov">A·B</span> = <span class="ov">A</span> + <span class="ov">B</span></span>; তিন চলকে <span class="m"><span class="ov">A·B·C</span> = <span class="ov">A</span> + <span class="ov">B</span> + <span class="ov">C</span></span></p>
 
