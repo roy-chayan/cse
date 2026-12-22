@@ -10,6 +10,7 @@
 <link rel="icon" href="brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="brand/icon.svg">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,300..700&family=Fragment+Mono:ital@0;1&family=Tiro+Bangla:ital@0;1&display=swap">
@@ -152,6 +153,12 @@
   </section>
 
   <footer class="colophon">
+    <!-- Filled by the OFFLINE part of app.js; stays hidden where the browser can't save the site. -->
+    <div id="offline" hidden>
+      <p class="label">ইন্টারনেট ছাড়া পড়া</p>
+      <p id="offlineSay"></p>
+      <button class="btn line sm" type="button" id="installBtn" hidden>অ্যাপ হিসেবে রাখুন</button>
+    </div>
     <div>
       <p class="label">উত্তর যেভাবে যাচাই হয়</p>
       <p>প্রতিটি উত্তর আলাদা করে যাচাই করা; মতভেদ থাকলে কারণসহ লেখা। কোনো প্রশ্নের একটিমাত্র সঠিক উত্তর না থাকলে সেটি পরীক্ষায় রাখা হয় না।</p>

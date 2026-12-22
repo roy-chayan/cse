@@ -10,8 +10,10 @@
 //   - every ask of every written paper falls into a theme of the most-repeated page (mcq/written-themes.js)
 //   - every reused answer part (data-include) names an answer and a part that exist
 //   - answers/index.js and the per-paper bundles in answers/paper/ match the answer files
+//   - offline-files.js (what is saved for offline use) matches the site's files
 import fs from "node:fs";
 import vm from "node:vm";
+import { offlineList } from "./offline.mjs";
 import { allAnswers, includeProblems, siteAnswers, noteHtml } from "./answers/lib.mjs";
 
 const read = f => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8");
@@ -106,6 +108,11 @@ includeProblems(ANS).forEach(say);
   for (const [p, text] of Object.entries(bundles)) if (!has(`answers/paper/${p}.js`) || read(`answers/paper/${p}.js`) !== text) stale.push(`answers/paper/${p}.js`);
   if (has("answers/paper")) for (const f of fs.readdirSync(new URL("../answers/paper/", import.meta.url))) if (!bundles[f.replace(/\.js$/, "")]) stale.push(`answers/paper/${f} (no such paper)`);
   if (stale.length) say(`out of date, run node tools/answers/bundle.mjs: ${stale.join(", ")}`);
+}
+// ---- the offline copy's file list is current ----
+{
+  const f = new URL("../offline-files.js", import.meta.url);
+  if (!fs.existsSync(f) || fs.readFileSync(f, "utf8") !== offlineList().text) say("offline-files.js is out of date, run node tools/offline.mjs");
 }
 const modelAnswers = Object.values(ANS).reduce((t, qs) => t + Object.keys(qs).length, 0);
 

@@ -169,6 +169,7 @@ function home() {
   mount("t-home");
   document.title = "ICT মাস্টার · শিক্ষক নিবন্ধন প্রস্তুতি";
   renderQuotes();
+  offlineLine();
 
   // Every chapter of the syllabus, in order (mcq/chapters.js). An added chapter links to its MCQs, with its
   // question count and a dot for how much of it has come up in exams; the rest show "শিগগির".
@@ -2151,6 +2152,7 @@ function unlock() {
   try { localStorage.setItem(OPEN_KEY, openDay); } catch (e) {}
   ROOT.classList.remove("locked");
   route();
+  startOffline();
 }
 
 $("#gateForm").onsubmit = e => {
@@ -2177,4 +2179,45 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) watc
 addEventListener("focus", watchDay);
 addEventListener("pageshow", watchDay);
 
-if (openToday()) { ROOT.classList.remove("locked"); route(); } else lock();
+/* ================= OFFLINE ================= */
+/* sw.js saves the whole site in this browser (about 1 MB plus the fonts), once today's password has been given, so
+   every page opens without internet. The home page's footer says how far that has got. After changing any file of
+   the site, run  node tools/offline.mjs  so readers' saved copies are renewed. */
+const canOffline = "serviceWorker" in navigator && isSecureContext && location.protocol !== "file:";
+let offline = "saving", offlineAsked = false, installAsk = null;   // offline: "saving" | "ready" | "failed"
+
+function offlineLine() {
+  const box = $("#offline");
+  if (!box || !canOffline) return;
+  box.hidden = false;
+  $("#offlineSay").textContent = {
+    saving: "পুরো সাইট এই ব্রাউজারে নামানো হচ্ছে। শেষ হলে ইন্টারনেট ছাড়াও চলবে।",
+    ready: "পুরো সাইট এই ব্রাউজারে রাখা আছে। ইন্টারনেট না থাকলেও নোট, প্রশ্ন আর পরীক্ষা সব চলবে।",
+    failed: "সাইটটি এখনো পুরো নামেনি। ইন্টারনেট থাকা অবস্থায় আবার খুললে নামবে।"
+  }[offline];
+  const btn = $("#installBtn");
+  btn.hidden = !installAsk;
+  btn.onclick = () => { const ask = installAsk; installAsk = null; offlineLine(); if (ask) ask.prompt(); };
+}
+
+function startOffline() {
+  if (!canOffline || offlineAsked) return;
+  offlineAsked = true;
+  const say = s => { offline = s; offlineLine(); };
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+    if (reg.active) return say("ready");       // a newer version, if any, is saved quietly in the background
+    const w = reg.installing || reg.waiting;
+    const check = () => {
+      if (w.state === "activating" || w.state === "activated") say("ready");
+      else if (w.state === "redundant") { offlineAsked = false; say("failed"); }
+    };
+    w.addEventListener("statechange", check); check();
+  }).catch(() => { offlineAsked = false; say("failed"); });
+}
+/* Back online after a failed download: try again. */
+addEventListener("online", () => { if (offline === "failed" && openToday()) { offline = "saving"; offlineLine(); startOffline(); } });
+/* Chrome and Edge offer to install the site as an app; the button in the footer asks. (iPhone: Share → Add to Home Screen.) */
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installAsk = e; offlineLine(); });
+addEventListener("appinstalled", () => { installAsk = null; offlineLine(); });
+
+if (openToday()) { ROOT.classList.remove("locked"); route(); startOffline(); } else lock();

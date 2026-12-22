@@ -19,6 +19,7 @@ Run this after adding MCQs, past questions or links. It changes nothing, it only
 - every past written question in `mcq/written-prev.js` points to a real paper, question, অথবা and part
 - every answer link (`ans`) lands on a real note section or written paper
 - every part of an earlier answer that a model answer reuses (`data-include`) exists
+- `offline-files.js` matches the site's files
 - every ask of every written paper falls into a theme of the "বারবার আসা প্রশ্ন" page (`mcq/written-themes.js`), and each theme's note link works
 
 It ends with "No problems found." or a list of what to fix.
@@ -46,6 +47,14 @@ To find an earlier answer to reuse, list every part of every model answer, optio
 ```
 node tools/answer-index.mjs ফ্লোচার্ট
 ```
+
+## offline.mjs: renew the offline copy
+
+```
+node tools/offline.mjs
+```
+
+Run this last, after **any** change to the site and before committing. It rewrites `offline-files.js`, the list of every file and its fingerprint. `sw.js` uses that list to save the site in the reader's browser, and downloads again only the files whose fingerprint changed. If you forget, readers with internet still see the new version, but offline they get the old one. `check-site.mjs` reports when the list is out of date.
 
 ## mcq/gen-chNN-mcq.mjs: how the site's own MCQs were made
 
