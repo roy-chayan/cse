@@ -297,7 +297,8 @@ kbd{font-family:var(--mono);font-size:12px;color:var(--ink-3);border:1px solid v
 .colophon p{margin:0}
 .colophon p+p{margin-top:2px}
 .colophon .by{font-family:var(--serif);font-size:20px;color:var(--ink)}
-@media (min-width:860px){.colophon{grid-template-columns:2fr 1fr;gap:64px}}
+.colophon .btn{margin-top:12px}
+@media (min-width:860px){.colophon{grid-template-columns:2fr 1fr;gap:64px}.colophon:has(#offline:not([hidden])){grid-template-columns:3fr 4fr 2fr;gap:48px}}
 
 /* ---------- reading pages: head and section bar ---------- */
 .doc-head{padding-top:36px;padding-bottom:28px}
@@ -942,7 +943,13 @@ a.chp:hover b{text-decoration:underline;text-underline-offset:4px}
 .pick .bub{--s:30px;font-size:14px}
 .pick label:hover .bub{background:var(--form-wash)}
 .pick input:checked+.bub{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.pick input:focus-visible+.bub,.pick .box,.pick .box svg,.pick input:checked+.box,.timebox{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pick input:focus-visible+.bub,.pick input:focus-visible+.box{outline:2px solid var(--ink);outline-offset:3px}
+/* Several-choice options (chapters) get a square tick box; one-choice options keep the answer-sheet bubble. */
+.pick .box{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border:1.5px solid var(--form);border-radius:2px;color:transparent}
+.pick .box svg{width:15px;height:15px}
+.pick label:hover .box{background:var(--form-wash)}
+.pick input:checked+.box{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.timebox{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .digits{display:flex;gap:4px}
 .digits i{display:grid;place-items:center;width:40px;height:48px;border:1.5px solid var(--form);font-style:normal;font-family:var(--serif);font-size:26px;line-height:1;padding-top:4px}
 .step{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--rule-2);border-radius:50%;background:none;font-size:20px;cursor:pointer}
