@@ -9,7 +9,7 @@
     <p class="crumb"><a href="#/">সূচিপত্র</a><i aria-hidden="true">/</i>অধ্যায় ৪</p>
     <h1>লজিক সার্কিট ও লজিক গেট</h1>
     <p class="doc-lede">লজিক গেট, সত্যক সারণি, সার্বজনীন গেট, বুলিয়ান অ্যালজেবরা, আর সমীকরণ সরল করে লজিক সার্কিট আঁকা। প্রতিটি অংশের সঙ্গে ২০০৬ থেকে ২০২৪ পর্যন্ত লিখিত পরীক্ষায় সেই অংশ থেকে আসা সব প্রশ্ন।</p>
-    <p class="doc-meta"><span>অংশ <b>৬</b></span><span>বিগত লিখিত প্রশ্ন <b id="prevCount"></b></span><span>MCQ <b id="noteMcq"></b></span><span>পড়তে <b>৩০ মিনিট</b></span></p>
+    <p class="doc-meta"><span>অংশ <b>৬</b></span><span>বিগত লিখিত প্রশ্ন <b id="prevCount"></b></span><span>MCQ <b id="noteMcq"></b></span><span>পড়তে <b>৪০ মিনিট</b></span></p>
   </header>
 
   <div class="secbar"><div class="wrap">
@@ -21,6 +21,7 @@
       <a href="#/note/logic-gates/univ">সার্বজনীন গেট</a>
       <a href="#/note/logic-gates/bool">বুলিয়ান অ্যালজেবরা</a>
       <a href="#/note/logic-gates/circ">সরলীকরণ ও সার্কিট</a>
+      <a href="#/note/logic-gates/quick">দ্রুত কৌশল</a>
       <a href="#/note/logic-gates/mistakes">ভুল এড়ান</a>
     </nav>
   </div></div>
@@ -1146,6 +1147,98 @@
         <p><b>বারবার এসেছে</b>১৬টির মধ্যে ১৪টি পরীক্ষায়: এই অধ্যায়ের সবচেয়ে নিশ্চিত প্রশ্ন।</p>
       </aside>
     </section>
+
+    <!-- quick: made by tools/notes/gen-ch04-quick.mjs; edit the script, not this part -->
+    <section class="blk" id="quick">
+      <p class="blk-no">কৌশল<small>দ্রুত উপায় ও K-map</small></p>
+      <div class="body">
+        <h2>দ্রুত কৌশল: সরল করুন, মিলিয়ে নিন</h2>
+        <p class="prose">এই কৌশলগুলো MCQ-তে সময় বাঁচায়, আর লিখিত অঙ্কে নিজের উত্তর মিলিয়ে নিতে কাজে লাগে।</p>
+
+        <h3 class="sub"><span>ক</span>পদ দেখেই সারি</h3>
+        <p class="prose">সত্যক সারণির সব কলাম হিসাব না করেও Y বসানো যায়। পদে চলকের ওপর বার থাকলে <b>0</b>, না থাকলে <b>1</b> লিখুন; সেই সারিতেই Y = 1। সব পদ শেষ হলে বাকি সারিতে 0।</p>
+        <p class="expand"><span>A<span class="ov">B</span>C</span> → সারি <b>101</b></p>
+        <p class="expand"><span>AB</span> → C নেই, তাই দুটি সারি: <b>110</b> ও <b>111</b></p>
+        <p class="expand"><span><span class="ov">A</span></span> → B ও C নেই, তাই চারটি সারি: <b>000, 001, 010, 011</b></p>
+
+        <h3 class="sub"><span>খ</span>এক চলকে অমিল হলে জোড়া</h3>
+        <p class="prose">দুটি পদ যদি শুধু একটি চলকে আলাদা হয়, সেই চলকটি বাদ দিয়ে একটি পদ লিখুন: ABC + AB<span class="ov">C</span> = AB। একই পদ যতবার দরকার, ততবার জোড়ায় নেওয়া যায়।</p>
+
+        <h3 class="sub"><span>গ</span>যে সূত্রগুলো সবচেয়ে বেশি সময় বাঁচায়</h3>
+        <table class="rt cmp eqtab"><thead><tr><th>দেখলে</th><th>সঙ্গে সঙ্গে লিখুন</th><th>কেন</th></tr></thead><tbody>
+          <tr><td class="m">A + AB</td><td class="m">A</td><td>A(1 + B) = A</td></tr>
+          <tr><td class="m">A + <span class="ov">A</span>B</td><td class="m">A + B</td><td>(A + <span class="ov">A</span>)(A + B)</td></tr>
+          <tr><td class="m">AB + A<span class="ov">B</span></td><td class="m">A</td><td>B + <span class="ov">B</span> = 1</td></tr>
+          <tr><td class="m">(A + B)(A + <span class="ov">B</span>)</td><td class="m">A</td><td>A + B<span class="ov">B</span> = A</td></tr>
+          <tr><td class="m">(A + B)(A + C)</td><td class="m">A + BC</td><td>বণ্টন সূত্র</td></tr>
+        </tbody></table>
+
+        <h3 class="sub"><span>ঘ</span>মান বসিয়ে MCQ-র বিকল্প বাদ</h3>
+        <p class="prose">সরল না করেই উত্তর বের করা যায়: চলকে ০ ও ১ বসিয়ে মূল রাশি আর বিকল্পের মান মেলান। কোনো একটি সারিতে না মিললেই সেই বিকল্প বাদ।</p>
+        <p class="prose">উদাহরণ: <span class="ov">AB</span>·(A + B) কোনটির সমান? বিকল্প: <span style="white-space:nowrap">A + B</span>, A ⊕ B, <span class="ov">A + B</span>, <span class="ov">A ⊕ B</span>।</p>
+        <ul class="pts">
+          <li><b>A = 1, B = 1:</b> মূল রাশি 0·1 = 0। A + B আর <span class="ov">A ⊕ B</span> দুটিই 1 দেয়, তাই বাদ।</li>
+          <li><b>A = 0, B = 1:</b> মূল রাশি 1·1 = 1। <span class="ov">A + B</span> দেয় 0, তাই বাদ।</li>
+          <li>টিকে থাকল <b>A ⊕ B</b>, এটিই উত্তর।</li>
+        </ul>
+        <p class="tip"><b>সাবধান:</b> এক সারিতে মিললেই দুটি রাশি সমান হয় না; সমান প্রমাণ করতে সব সারিতে মিলতে হয়। কিন্তু এক সারিতে না মিললে নিশ্চিতভাবে সমান নয়।</p>
+
+        <h3 class="sub" id="kmap"><span>ঙ</span>K-map: ছক দেখে সরলীকরণ</h3>
+        <p class="prose">কারনফ ম্যাপ (Karnaugh map, K-map) হলো সত্যক সারণিকেই এমন ছকে সাজানো, যেখানে পাশাপাশি দুটি ঘরে শুধু একটি চলক বদলায়। তাই কৌশল খ-এর জোড়াগুলো চোখে দেখেই ধরা যায়। সিলেবাসে K-map-এর নাম নেই; এখানে এটি উত্তর মেলানোর হাতিয়ার।</p>
+        <ol class="algo">
+          <li><b>ছক আঁকুন:</b> তিন চলকে ২ সারি (A = 0, 1) আর ৪ কলাম। কলামের ক্রম <b>00, 01, 11, 10</b>।</li>
+          <li><b>1 বসান:</b> কৌশল ক দিয়ে প্রতিটি পদের ঘরে 1, বাকিগুলোতে 0।</li>
+          <li><b>দল করুন:</b> পাশাপাশি 1-গুলো নিয়ে ১, ২, ৪ বা ৮ ঘরের আয়তাকার দল; যত বড় সম্ভব। এক ঘর একাধিক দলে থাকতে পারে। একেবারে বাঁ আর একেবারে ডান কলামও পাশাপাশি ধরা হয়।</li>
+          <li><b>পদ লিখুন:</b> দলের ভেতরে যে চলক বদলায়, তা বাদ; যেটি একই থাকে, তা 1 হলে সোজা, 0 হলে বারসহ।</li>
+          <li><b>যোগ করুন:</b> প্রতিটি 1 অন্তত একটি দলে এলে থামুন, আর পদগুলো যোগ করুন।</li>
+        </ol>
+
+        <h4 class="sub-h"><span>১৮তম · প্রশ্ন ১০</span><span>X = <span class="ov">A</span>BC + A<span class="ov">B</span>C + AB<span class="ov">C</span> + ABC</span></h4>
+        <p class="prose">চারটি পদের সারি 011, 101, 110 ও 111। তিনটি জোড়া হয়, আর 111 তিনটিতেই আছে; বীজগণিতে এ জন্যই ABC তিনবার লিখতে হয় (<a href="#/note/logic-gates/ex-majority">অংশ ৬.২</a>)।</p>
+        <figure class="fig eqfig"><svg viewBox="0 0 312 156" width="359" role="img" aria-label="১৮তম প্রশ্ন ১০-এর K-map। যে ঘরে 1: 011, 101, 110, 111। দল ১: 011, 111; দল ২: 101, 111; দল ৩: 111, 110।"><text x="14" y="42" text-anchor="middle">A</text><text x="170" y="14" text-anchor="middle">BC</text><path class="w" d="M20 18L46 44"/><text x="77" y="35" text-anchor="middle">00</text><text x="139" y="35" text-anchor="middle">01</text><text x="201" y="35" text-anchor="middle">11</text><text x="263" y="35" text-anchor="middle">10</text><text x="32" y="74" text-anchor="middle">0</text><text x="77" y="75" text-anchor="middle" style="font-size:18px;fill:var(--ink-3)">0</text><text x="139" y="75" text-anchor="middle" style="font-size:18px;fill:var(--ink-3)">0</text><text x="201" y="75" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="263" y="75" text-anchor="middle" style="font-size:18px;fill:var(--ink-3)">0</text><text x="32" y="124" text-anchor="middle">1</text><text x="77" y="125" text-anchor="middle" style="font-size:18px;fill:var(--ink-3)">0</text><text x="139" y="125" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="201" y="125" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="263" y="125" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><path d="M46 44H294V144H46ZM46 94H294M108 44V144M170 44V144M232 44V144" style="fill:none;stroke:var(--rule-2);stroke-width:1"/><path d="M175 49H227V139H175Z" style="fill:none;stroke:var(--form);stroke-width:2;stroke-dasharray:none"/><circle cx="175" cy="49" r="8.5" style="fill:var(--paper);stroke:var(--form);stroke-width:1.2"/><text x="175" y="53.2" text-anchor="middle" style="font-size:12px">১</text><path d="M117 103H223V135H117Z" style="fill:none;stroke:var(--form);stroke-width:2;stroke-dasharray:7 4"/><circle cx="117" cy="135" r="8.5" style="fill:var(--paper);stroke:var(--form);stroke-width:1.2"/><text x="117" y="139.2" text-anchor="middle" style="font-size:12px">২</text><path d="M183 107H281V131H183Z" style="fill:none;stroke:var(--form);stroke-width:2;stroke-dasharray:2 4"/><circle cx="281" cy="131" r="8.5" style="fill:var(--paper);stroke:var(--form);stroke-width:1.2"/><text x="281" y="135.2" text-anchor="middle" style="font-size:12px">৩</text></svg></figure>
+        <table class="rt cmp eqtab"><thead><tr><th>দল</th><th>ঘর (ABC)</th><th>যা একই থাকে</th><th>পদ</th></tr></thead><tbody>
+          <tr><td>১</td><td>011, 111</td><td class="m">B = 1, C = 1</td><td class="m">BC</td></tr>
+          <tr><td>২</td><td>101, 111</td><td class="m">A = 1, C = 1</td><td class="m">AC</td></tr>
+          <tr><td>৩</td><td>110, 111</td><td class="m">A = 1, B = 1</td><td class="m">AB</td></tr>
+        </tbody></table>
+        <p class="final"><b>সরলীকৃত মান</b>X = BC + AC + AB</p>
+
+        <h4 class="sub-h"><span>১৪তম · প্রশ্ন ৪ খ</span><span>Y = <span class="ov">ABC</span> + <span class="ov">A</span>C + A<span class="ov">B</span>C</span></h4>
+        <p class="prose"><span class="ov">ABC</span> পদটি 111 ছাড়া সব সারিতে 1, তাই ছকে সাতটি 1। চার ঘরের তিনটি দল হয়; ৩ নম্বর দলটি বাঁ ও ডান কিনারা জুড়ে।</p>
+        <figure class="fig eqfig"><svg viewBox="0 0 312 156" width="359" role="img" aria-label="১৪তম প্রশ্ন ৪-এর K-map। যে ঘরে 1: 000, 001, 010, 011, 100, 101, 110। দল ১: 000, 001, 011, 010; দল ২: 000, 001, 100, 101; দল ৩: 010, 000, 110, 100।"><text x="14" y="42" text-anchor="middle">A</text><text x="170" y="14" text-anchor="middle">BC</text><path class="w" d="M20 18L46 44"/><text x="77" y="35" text-anchor="middle">00</text><text x="139" y="35" text-anchor="middle">01</text><text x="201" y="35" text-anchor="middle">11</text><text x="263" y="35" text-anchor="middle">10</text><text x="32" y="74" text-anchor="middle">0</text><text x="77" y="75" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="139" y="75" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="201" y="75" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="263" y="75" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="32" y="124" text-anchor="middle">1</text><text x="77" y="125" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="139" y="125" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="201" y="125" text-anchor="middle" style="font-size:18px;fill:var(--ink-3)">0</text><text x="263" y="125" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><path d="M46 44H294V144H46ZM46 94H294M108 44V144M170 44V144M232 44V144" style="fill:none;stroke:var(--rule-2);stroke-width:1"/><path d="M51 49H289V89H51Z" style="fill:none;stroke:var(--form);stroke-width:2;stroke-dasharray:none"/><circle cx="289" cy="49" r="8.5" style="fill:var(--paper);stroke:var(--form);stroke-width:1.2"/><text x="289" y="53.2" text-anchor="middle" style="font-size:12px">১</text><path d="M55 53H161V135H55Z" style="fill:none;stroke:var(--form);stroke-width:2;stroke-dasharray:7 4"/><circle cx="161" cy="135" r="8.5" style="fill:var(--paper);stroke:var(--form);stroke-width:1.2"/><text x="161" y="139.2" text-anchor="middle" style="font-size:12px">২</text><path d="M303 57H245V131H303M39 57H95V131H39" style="fill:none;stroke:var(--form);stroke-width:2;stroke-dasharray:2 4"/><circle cx="245" cy="131" r="8.5" style="fill:var(--paper);stroke:var(--form);stroke-width:1.2"/><text x="245" y="135.2" text-anchor="middle" style="font-size:12px">৩</text></svg></figure>
+        <table class="rt cmp eqtab"><thead><tr><th>দল</th><th>ঘর (ABC)</th><th>যা একই থাকে</th><th>পদ</th></tr></thead><tbody>
+          <tr><td>১</td><td>000, 001, 010, 011</td><td class="m">A = 0</td><td class="m"><span class="ov">A</span></td></tr>
+          <tr><td>২</td><td>000, 001, 100, 101</td><td class="m">B = 0</td><td class="m"><span class="ov">B</span></td></tr>
+          <tr><td>৩</td><td>000, 010, 100, 110</td><td class="m">C = 0</td><td class="m"><span class="ov">C</span></td></tr>
+        </tbody></table>
+        <p class="final"><b>সরলীকৃত মান</b>Y = <span class="ov">A</span> + <span class="ov">B</span> + <span class="ov">C</span> = <span class="ov">ABC</span></p>
+        <p class="prose">অর্থাৎ পুরো সার্কিটের কাজ একটি তিন-ইনপুট NAND গেটই করে।</p>
+
+        <h4 class="sub-h"><span>৩য় · প্রশ্ন ৪</span><span>Y = (A + B)<span class="ov">C</span> + <span class="ov">A</span>C</span></h4>
+        <p class="prose">বন্ধনী খুললে A<span class="ov">C</span> + B<span class="ov">C</span> + <span class="ov">A</span>C। ছকে দেখা যায় তিনটি জোড়ার কমে সব 1 ঢাকা যায় না, তাই পদ আর কমে না।</p>
+        <figure class="fig eqfig"><svg viewBox="0 0 312 156" width="359" role="img" aria-label="৩য় প্রশ্ন ৪-এর K-map। যে ঘরে 1: 001, 010, 011, 100, 110। দল ১: 001, 011; দল ২: 110, 100; দল ৩: 010, 110।"><text x="14" y="42" text-anchor="middle">A</text><text x="170" y="14" text-anchor="middle">BC</text><path class="w" d="M20 18L46 44"/><text x="77" y="35" text-anchor="middle">00</text><text x="139" y="35" text-anchor="middle">01</text><text x="201" y="35" text-anchor="middle">11</text><text x="263" y="35" text-anchor="middle">10</text><text x="32" y="74" text-anchor="middle">0</text><text x="77" y="75" text-anchor="middle" style="font-size:18px;fill:var(--ink-3)">0</text><text x="139" y="75" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="201" y="75" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="263" y="75" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="32" y="124" text-anchor="middle">1</text><text x="77" y="125" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="139" y="125" text-anchor="middle" style="font-size:18px;fill:var(--ink-3)">0</text><text x="201" y="125" text-anchor="middle" style="font-size:18px;fill:var(--ink-3)">0</text><text x="263" y="125" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><path d="M46 44H294V144H46ZM46 94H294M108 44V144M170 44V144M232 44V144" style="fill:none;stroke:var(--rule-2);stroke-width:1"/><path d="M113 49H227V89H113Z" style="fill:none;stroke:var(--form);stroke-width:2;stroke-dasharray:none"/><circle cx="113" cy="49" r="8.5" style="fill:var(--paper);stroke:var(--form);stroke-width:1.2"/><text x="113" y="53.2" text-anchor="middle" style="font-size:12px">১</text><path d="M303 103H241V135H303M39 103H99V135H39" style="fill:none;stroke:var(--form);stroke-width:2;stroke-dasharray:7 4"/><circle cx="241" cy="135" r="8.5" style="fill:var(--paper);stroke:var(--form);stroke-width:1.2"/><text x="241" y="139.2" text-anchor="middle" style="font-size:12px">২</text><path d="M245 57H281V131H245Z" style="fill:none;stroke:var(--form);stroke-width:2;stroke-dasharray:2 4"/><circle cx="281" cy="57" r="8.5" style="fill:var(--paper);stroke:var(--form);stroke-width:1.2"/><text x="281" y="61.2" text-anchor="middle" style="font-size:12px">৩</text></svg></figure>
+        <table class="rt cmp eqtab"><thead><tr><th>দল</th><th>ঘর (ABC)</th><th>যা একই থাকে</th><th>পদ</th></tr></thead><tbody>
+          <tr><td>১</td><td>001, 011</td><td class="m">A = 0, C = 1</td><td class="m"><span class="ov">A</span>C</td></tr>
+          <tr><td>২</td><td>100, 110</td><td class="m">A = 1, C = 0</td><td class="m">A<span class="ov">C</span></td></tr>
+          <tr><td>৩</td><td>010, 110</td><td class="m">B = 1, C = 0</td><td class="m">B<span class="ov">C</span></td></tr>
+        </tbody></table>
+        <p class="final"><b>সরলীকৃত মান</b>Y = <span class="ov">A</span>C + A<span class="ov">C</span> + B<span class="ov">C</span></p>
+        <p class="prose">010 ঘরটিকে 110-এর বদলে 011-এর সঙ্গে জোড়া দিলে শেষ পদটি হয় <span class="ov">A</span>B; তাতেও তিনটি পদ, দুটি উত্তরই ঠিক।</p>
+
+        <h4 class="sub-h"><span>১৪তম · প্রশ্ন ৫ (অথবা) খ</span><span>Y = <span class="ov">A</span>·<span class="ov">B</span>·C + <span class="ov">A</span>·B·<span class="ov">C</span> + A·<span class="ov">B</span>·<span class="ov">C</span> + ABC</span></h4>
+        <p class="prose">কোনো দুটি 1 পাশাপাশি নেই, ছকটি দাবার বোর্ডের মতো। এমন দেখলেই বুঝবেন জোড়া হবে না, উত্তর XOR।</p>
+        <figure class="fig eqfig"><svg viewBox="0 0 312 156" width="359" role="img" aria-label="১৪তম প্রশ্ন ৫-এর K-map। যে ঘরে 1: 001, 010, 100, 111। কোনো দুটি 1 পাশাপাশি নেই।"><text x="14" y="42" text-anchor="middle">A</text><text x="170" y="14" text-anchor="middle">BC</text><path class="w" d="M20 18L46 44"/><text x="77" y="35" text-anchor="middle">00</text><text x="139" y="35" text-anchor="middle">01</text><text x="201" y="35" text-anchor="middle">11</text><text x="263" y="35" text-anchor="middle">10</text><text x="32" y="74" text-anchor="middle">0</text><text x="77" y="75" text-anchor="middle" style="font-size:18px;fill:var(--ink-3)">0</text><text x="139" y="75" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="201" y="75" text-anchor="middle" style="font-size:18px;fill:var(--ink-3)">0</text><text x="263" y="75" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="32" y="124" text-anchor="middle">1</text><text x="77" y="125" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="139" y="125" text-anchor="middle" style="font-size:18px;fill:var(--ink-3)">0</text><text x="201" y="125" text-anchor="middle" style="font-size:18px;font-weight:600">1</text><text x="263" y="125" text-anchor="middle" style="font-size:18px;fill:var(--ink-3)">0</text><path d="M46 44H294V144H46ZM46 94H294M108 44V144M170 44V144M232 44V144" style="fill:none;stroke:var(--rule-2);stroke-width:1"/></svg></figure>
+        <p class="final"><b>সরলীকৃত মান</b>Y = A ⊕ B ⊕ C</p>
+
+        <p class="tip"><b>লিখিত পরীক্ষায়:</b> প্রশ্নে “বুলিয়ান অ্যালজেবরার সাহায্যে” থাকলে সূত্রসহ ধাপগুলোই লিখুন; K-map পাশে রাফ করে উত্তরটি মিলিয়ে নিন।</p>
+        <p class="practice"><button class="btn line sm" type="button" data-practice="46,57,58,97,120-124,126-129" data-name="দ্রুত সরলীকরণ">এই কৌশলে MCQ অনুশীলন <span></span></button><a href="#/mcq/ch04/q120">তালিকায় পড়ুন →</a></p>
+      </div>
+      <aside class="side">
+        <p><b>কলামের ক্রম</b>00, 01, 11, 10: শেষ দুটি উল্টো মনে হলেও এটিই ঠিক। 00, 01, 10, 11 লিখলে পাশাপাশি ঘরে দুটি চলক বদলে যায়, দল ভুল হয়।</p>
+        <p><b>দলের মাপ</b>১, ২, ৪, ৮। তিনটি 1 পাশাপাশি থাকলে তিনের একটি দল নয়, দুটি জোড়া।</p>
+      </aside>
+    </section>
+    <!-- /quick -->
 
     <section class="blk" id="mistakes">
       <p class="blk-no">শেষে</p>

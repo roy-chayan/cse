@@ -1360,7 +1360,7 @@ if (a &gt; b) a = a - b; /* তুলনা, তারপর মান বসা
 <div class="ans-body">
   <section class="part">
     <h3 class="part-h"><span>ক. ডি মরগানের উপপাদ্য ও তিন চলকে প্রমাণ</span><i class="bub mk">১০</i></h3>
-    <p class="prose">ফরাসি গণিতবিদ অগাস্টাস ডি মরগান দুটি উপপাদ্য দেন, যা দিয়ে যোগের পূরককে গুণে আর গুণের পূরককে যোগে বদলানো যায়।</p>
+    <p class="prose">ব্রিটিশ গণিতবিদ অগাস্টাস ডি মরগান দুটি উপপাদ্য দেন, যা দিয়ে যোগের পূরককে গুণে আর গুণের পূরককে যোগে বদলানো যায়।</p>
     <p class="defn"><b>প্রথম উপপাদ্য</b>কয়েকটি চলকের যোগফলের পূরক তাদের পূরকগুলোর গুণফলের সমান: <span class="m"><span class="ov">A + B</span> = <span class="ov">A</span>·<span class="ov">B</span></span>; তিন চলকে <span class="m"><span class="ov">A + B + C</span> = <span class="ov">A</span>·<span class="ov">B</span>·<span class="ov">C</span></span></p>
     <p class="defn"><b>দ্বিতীয় উপপাদ্য</b>কয়েকটি চলকের গুণফলের পূরক তাদের পূরকগুলোর যোগফলের সমান: <span class="m"><span class="ov">A·B</span> = <span class="ov">A</span> + <span class="ov">B</span></span>; তিন চলকে <span class="m"><span class="ov">A·B·C</span> = <span class="ov">A</span> + <span class="ov">B</span> + <span class="ov">C</span></span></p>
 
